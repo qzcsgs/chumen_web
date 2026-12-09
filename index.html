@@ -1,0 +1,53 @@
+<html>
+
+<head>
+	<meta charset="UTF-8">
+	<title>楚门的世界</title>
+
+	<link href="common.css" type="text/css" rel="stylesheet">
+	<link href="style.less" type="text/css" rel="stylesheet/less">
+	<script src="https://cdn.jsdelivr.net/npm/p5@1.4.0/lib/p5.js" type="text/javascript"></script>
+	<script src="parse-srt.js" type="text/javascript"></script>
+	<script src="less.min.js" type="text/javascript"></script>
+</head>
+
+<body ontouchstart="">
+	<div id="media">
+		<video crossOrigin="anonymous" src="https://test-order-qzc.oss-cn-chengdu.aliyuncs.com/chumen.mov" muted loop
+			preload="auto" controls playsinline> </video>
+	</div>
+	<main></main>
+	<div id="toggleSettings" class="desktop-only">Settings</div>
+	<div id="settings" class="desktop-only">
+		<div><span>Font Size</span> <input type="range" min="12" value="20" step="1" max="50" id="fontsize"></div>
+		<div><span>Brightness</span> <input type="range" min="0.5" step="0.001" max="5" id="brightness"></div>
+		<div><span>Contrast</span> <input type="range" min="0.5" step="0.001" max="3" id="contrast"></div>
+		<div><span>Volume</span> <input type="range" min="0" step="0.1" max="1" id="volume"></div>
+	</div>
+
+	<div class="role-list">
+		<div class="role-item speaker" onclick="regRole('speaker')">Speaker</div>
+		<div class="role-item watcher" onclick="regRole('watcher')">Watcher</div>
+		<div class="role-item listener" onclick="regRole('listener')">Listener</div>
+	</div>
+
+	<div class="back" onclick="handleBack()">Back</div>
+
+	<div id="sourceInfo" class="desktop-only">
+		<label id="videoFile"><span>The Truman Show.mp4</span><br>
+		<label id="subtitlesFile"><span>The Truman Show.srt</span>
+	</div>
+	<div id="videoList" class="desktop-only">
+		<div class="video-item" onclick="switchVideo(1)">The Truman Show.mp4</div>
+		<div class="video-item" onclick="switchVideo(2)">The Little Mermaid.mp4</div>
+	</div>
+
+	<div class="watcher-mask"></div>
+	<div class="listener-mask"></div>
+	
+	<script src="game.js"></script>
+	<script src="functions.js" type="text/javascript"></script>
+	<script src="sketch.js" type="text/javascript"></script>
+</body>
+
+</html>
